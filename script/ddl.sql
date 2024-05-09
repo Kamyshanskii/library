@@ -15,7 +15,7 @@ CREATE TABLE Books (
     ISBN VARCHAR(130) UNIQUE,
     AuthorID INT REFERENCES Authors(AuthorID),
     PublisherID INT REFERENCES Publishers(PublisherID),
-    Quantity INT DEFAULT 0
+    Quantity INT DEFAULT 1
 );
 
 CREATE TABLE Borrowers (
@@ -29,6 +29,6 @@ CREATE TABLE Borrowers (
 CREATE TABLE BorrowTransactions (
     BookID INT REFERENCES Books(BookID),
     BorrowerID INT REFERENCES Borrowers(BorrowerID),
-    BorrowDate DATE,
+    BorrowDate DATE NOT NULL,
     ReturnDate DATE
 );
