@@ -43,3 +43,16 @@ BEGIN
     SET Quantity = Quantity + 1
     WHERE BookID = BookID;
 END;
+
+--Добавление нового пользователя
+CREATE PROCEDURE AddBorrower(
+    IN FirstName VARCHAR(100),
+    IN LastName VARCHAR(100),
+    IN Email VARCHAR(255),
+    IN Phone VARCHAR(20)
+)
+AS
+BEGIN
+    INSERT INTO Borrowers (FirstName, LastName, Email, Phone)
+    VALUES (FirstName, LastName, Email, Phone);
+END;
